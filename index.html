@@ -24,13 +24,13 @@
 </footer>
 <div id="banner" class="banner"></div>
 </div>
-<div id="overlay" class="ov v5"><div class="card">
+<div id="overlay" class="ov v5"><div class="card" role="dialog" aria-labelledby="cleartitle">
   <div class="clear-art" aria-hidden="true"></div>
   <div class="title" id="cleartitle">클리어!</div><div class="bigstars" id="bigstars"></div>
   <div id="result" class="sub"></div><div id="startip" class="sub startip"></div><div id="coinsGot" class="sub"></div>
   <button class="btn wide dnudge" id="dailyNudge" style="display:none"></button><button class="btn primary wide" id="next">다음</button><button class="btn wide" id="again">재시작</button>
 </div></div>
-<div id="menu" class="ov"><div class="card">
+<div id="menu" class="ov"><div class="card" role="dialog" aria-label="스테이지">
   <div class="title">스테이지</div><div id="coins" class="sub"></div>
   <div id="dailycard"></div>
   <div id="mapwrap"><div class="saga-map" id="sagamap" role="list" aria-label="스테이지"><div id="sagasize"><div class="saga-track" id="sagatrack"></div></div></div><div id="maptheme" class="maptheme"></div><button type="button" id="mapperfect" class="mapperfect" hidden></button><div id="mapperfectmsg" class="mapperfectmsg" role="status" aria-live="polite" hidden></div></div>
@@ -46,7 +46,7 @@
 <div id="restartov" class="ov"><div class="card" role="dialog" aria-label="다시하기 확인">
   <div class="title">처음부터 다시 할까요?</div><div class="sub" id="restartMsg">지금까지의 이동이 사라져요.</div>
   <button class="btn primary wide" id="restartYes">다시하기</button><button class="btn wide" id="restartNo">취소</button></div></div>
-<div id="exitov" class="ov"><div class="card">
+<div id="exitov" class="ov"><div class="card" role="dialog" aria-label="게임 종료 확인">
   <div class="title">게임을 종료할까요?</div><div class="sub">진행 상황은 저장돼요.</div>
   <button class="btn primary wide" id="exitNo">계속하기</button><button class="btn wide" id="exitYes">종료하기</button>
 </div></div>
