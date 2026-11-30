@@ -270,7 +270,7 @@ SP.platform.whenReady(function () {
     return L.length ? '사용한 도움: ' + L.map(function (x) { return x[0] + ' ' + x[1]; }).join(' · ') : ''; }
   function usedLine82() { var e = $('used82'); if (e) e.remove(); if (!S.used82) return; e = document.createElement('div'); e.id = 'used82'; e.className = 'sub startip used82'; e.textContent = S.used82; $('startip').after(e); } // v8.2h: no element when nothing was used
   function starTip() { var e = $('startip'); if (e) e.textContent = '최소 ' + S.g.min + '수로 깨면 별 3개'; } /* v7.1 PM-4 */
-  function starsHtml(k) { var h = ''; for (var i = 0; i < 3; i++) h += '<span class="' + (i < k ? '' : 'off') + '" style="animation-delay:' + (i * 150) + 'ms">' + STAR + '</span>'; return h; }
+  function starsHtml(k) { var h = ''; for (var i = 0; i < 3; i++) h += '<span class="' + (i < k ? '' : 'off') + '" aria-hidden="true" style="animation-delay:' + (i * 150) + 'ms">' + STAR + '</span>'; return h + '<b class="sr-only">별 3개 중 ' + k + '개</b>'; }
   function rows(n) { // DESIGN §4 grid rule
     if (n <= 4) return [n]; if (n <= 10) return [Math.ceil(n / 2), Math.floor(n / 2)];
     var a = Math.ceil(n / 3), b = Math.ceil((n - a) / 2); return [a, b, n - a - b];
