@@ -152,11 +152,11 @@ SP.platform.whenReady(function () {
   function whenLanded(cb) { if (!flights.length) { QA_.lastLandAt = performance.now(); return cb(); } landWaiters.push(cb); } // clear waits for the last bird to touch down
   // Gimmick state (js-engine.js rules): S.caps (small tubes), S.lock (per tube key id or null), S.mask (per tube: true = '?' ball)
   // v8.2 a11y (planner 14:37): eggs are not birds — listed separately as '알(색, N번 남음)'; sleeping/bomb birds carry their state (v82 only; flag OFF keeps v8.1.4 labels)
-  function ariaBirds82(i, t) { var st = est(), eggs = [], birds = [];
+  function ariaBirds82(i, t) { var st = est(), nb = 0, items = [];
     t.forEach(function (c, j) { var eg = E.eggAt(st, i, j), nm = S.mask[i][j] ? '숨은 새' : ballSrc(c).alt.split(', ')[0];
-      if (eg) { eggs.push('알(' + (S.mask[i][j] ? '?' : birdName(C.palette[c].key)) + ', ' + eg.n + '번 남음)'); return; }
-      if (E.slpAt && E.slpAt(st, i, j)) nm += '(잠듦)'; if (S.bomb && S.bomb.i === i && S.bomb.j === j) nm += '(폭탄 ' + S.bomb.n + ')'; birds.push(nm); });
-    return ', 새 ' + birds.length + '마리' + (birds.length ? ' (' + (birds.length > 1 ? '위부터 ' : '') + birds.reverse().join(', ') + ')' : '') + (eggs.length ? ', ' + eggs.join(', ') : ''); }
+      if (eg) { items.push('알(' + (S.mask[i][j] ? '?' : birdName(C.palette[c].key)) + ', ' + eg.n + '번 남음)'); return; }
+      if (E.slpAt && E.slpAt(st, i, j)) nm += '(잠듦)'; if (S.bomb && S.bomb.i === i && S.bomb.j === j) nm += '(폭탄 ' + S.bomb.n + ')'; nb++; items.push(nm); });
+    return ', 새 ' + nb + '마리' + (items.length ? ' (' + (items.length > 1 ? '위부터 ' : '') + items.reverse().join(', ') + ')' : ''); }
   function est() { var o = { t: S.tubes, cap: S.caps, lock: S.lock }; if (S.cage) o.cage = S.cage; if (S.egg) o.egg = S.egg; if (S.slp) { o.slp = S.slp; o.alarm = S.alarm; } if (S.al) o.al = S.al; if (S.brood) o.brood = 1; if (S.th) o.th = S.th; if (S.ice) o.ice = S.ice; if (S.bomb) o.bomb = S.bomb; if (S.boom) o.boom = 1; return o; } // v8.2 fields only exist when the stage has them
   function setX(ns) { S.egg = ns.egg || null; S.slp = ns.slp || null; S.alarm = ns.slp ? ns.alarm : null; S.al = ns.al || null; S.brood = ns.brood ? 1 : 0; S.th = ns.th && ns.th.length ? ns.th : null; S.ice = ns.ice && ns.ice.length ? ns.ice : null; S.bomb = ns.bomb || null; S.boom = ns.boom ? 1 : 0; } // v8.1 M3/M4 extras (eggs, sleepers, alarm badge)
   function xsnap() { var c = E.clone(est()); return { egg: c.egg || null, slp: c.slp || null, alarm: c.slp ? c.alarm : null, al: c.al || null, brood: c.brood || 0, th: c.th || null, ice: c.ice || null, bomb: c.bomb || null, boom: c.boom || 0 }; } // v8 M1: cage[i] = {f,t,n} | null
