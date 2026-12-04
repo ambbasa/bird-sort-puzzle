@@ -324,7 +324,7 @@ SP.platform.whenReady(function () {
         d.appendChild(st);
         if (h && ((S.sel < 0 && h[0] === i) || (S.sel === h[0] && h[1] === i))) { var m = document.createElement('div'); m.className = 'hintmark v5'; m.setAttribute('aria-label', '힌트'); d.appendChild(m); }
         if (fx.fresh === i && !reduced && !fl) sparkle(d);
-        d.addEventListener('pointerdown', function (e) { e.preventDefault(); tap(i); });
+        d.addEventListener('pointerdown', function (e) { e.preventDefault(); if (e.isTrusted) d.focus({ preventScroll: true }); tap(i); }); // 2026-12-04 P1-1 안 A: 실제 포인터 입력은 클릭한 횃대로 포커스 이동 (숫자키 핸들러의 합성 이벤트는 isTrusted false라 건너뜀, 포커스는 이미 거기 있음)
         // QA F6: screen reader label + keyboard (Tab focus, Enter/Space = select / move)
         d.tabIndex = 0; d.setAttribute('role', 'button');
         d.setAttribute('aria-label', '횃대 ' + (i + 1) + (F82 ? ariaBirds82(i, t) : ', 새 ' + t.length + '마리' + (t.length ? ' (' + t.map(function (c, j) { return S.mask[i][j] ? '숨은 새' : ballSrc(c).alt.split(', ')[0]; }).join(', ') + ')' : '')) + (isd ? ', 완성' : '') + (lk ? ', 잠김' : '') + (S.cage && S.cage[i] ? ', 새장 ' + S.cage[i].n : '') + (F82 && S.th && S.th.indexOf(i) >= 0 ? ', 가시 둥지(출발만)' : '') + (F82 && S.ice && E.iceAt(est(), i) ? ', 얼음 ' + E.iceAt(est(), i).n : '') + (i === S.sel ? ', 선택됨' : ''));
