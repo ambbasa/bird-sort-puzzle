@@ -884,7 +884,7 @@ SP.platform.whenReady(function () {
     dailyNudge(); // 2026-10-30: shortcut to today's 오늘의 도전 on the campaign clear card
     if (!(F80 && V8A.debut.indexOf(S.n) >= 0)) SP.ads.noteClear(S.n); // v8 F1: no interstitial right after a gimmick debut stage // L7: interstitial (if due) shows only when the player taps 다음
     markNextAd(); // E1
-    var end = S.n === LAST, show = function () { reveal(st); if (end) { endStats(); $('endov').classList.add('show'); } }; // QA F3: all stages cleared -> '새 스테이지 곧 추가' ending
+    var end = S.n === LAST, show = function () { reveal(st); if (st === 3 && !S.daily && !QAP && !chal82) tip('crown', '이제 도전 모드를 켜면 왕관에 도전할 수 있어요'); if (end) { endStats(); $('endov').classList.add('show'); } }; // 2026-12-05 P1-3 Plan A: first 3-star clear -> one-time crown challenge tip (tip() dedupes by id; daily/QA-practice/already-on excluded)
     if (defer) return show; show();
   }
   function bestLine(pb, nb) { // 2026-10-31: replay motivation - '내 최고 N수' on the clear card, '새 기록!' when a replay beats it (first clear shows nothing)
