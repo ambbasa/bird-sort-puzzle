@@ -48,6 +48,7 @@ SP.platform.whenReady(function () {
       if (fs.length && (i < 0 || i === (e.shiftKey ? 0 : fs.length - 1))) { e.preventDefault(); fs[e.shiftKey ? fs.length - 1 : 0].focus(); } return; }
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.isComposing && !/^(Digit|Numpad|Key)/.test(e.code)) return;
     var t = e.target, tag = t && t.tagName; if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+    if (SP.platform.isPaused && SP.platform.isPaused()) return;
     if (document.querySelector('.ov.show')) return; // menu, settings, clear card, sheets: shortcuts off
     var m = /^(?:Digit|Numpad)(\d)$/.exec(e.code || ''), btn = null;
     if (m) { var n = m[1] === '0' ? 9 : +m[1] - 1, ts = document.querySelectorAll('#board .tube'); if (!ts[n]) return; e.preventDefault(); ts[n].focus({ preventScroll: true, focusVisible: true }); ts[n].dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })); QA_.lastKey = 'perch' + (n + 1); return; }
@@ -668,7 +669,11 @@ SP.platform.whenReady(function () {
     return adOpt0(k, reason, label, grant); }
   function adOpt0(k, reason, label, grant) { return { k: k, ad: true, icon: V8A.adBadge, label: label, go: function () { closeSheet(); var paid = false; SP.ads.showRewarded(reason, function (ok) { if (ok === true && !paid) { paid = true; grant(); } }); } }; } // G9: only ok === true pays; QA L6: one ad = one payout even if a callback repeats
   function undoSheet() { var o = []; // v8.0.1: also opens with no move yet (0 left shows '+'); then the bought undos are stored, none used
-    if (adShow()) o.push(adOpt('ad', 'undo', '광고 보고 받기 · 되돌리기 1회', function () { if (S.hist.length) { var h0 = S.hist.length; doUndo(); if (S.hist.length < h0) toast('되돌리기 +1 (바로 1회 사용)'); /* QA L6: the reward is used at once — say so */ } else { S.a.undoLeft++; persist(); render(); toast('되돌리기 +1'); } }));
+    if (adShow()) o.push(adOpt('ad', 'undo', '광고 보고 받기 · 되돌리기 1회', function () { if (S.hist.length) { var h0 = S.hist.length; doUndo(); if (S.hist.length < h0) toast('되돌리기 +1 (바로 1회 사용)'); /* QA L6: the reward is used at once — say so */ } else { S.a.undoLeft++; persist(); render();
+    if (SP.platform && SP.platform.isYT && typeof SP.platform.sendScore === 'function') {
+      var _ts = 0, _cs = 0; for (var _sn in save.stars) { var _sv = +save.stars[_sn] || 0; if (_sv > 0) { _cs++; _ts += _sv; } }
+      SP.platform.sendScore(_ts * 100 + _cs * 10);
+    } toast('되돌리기 +1'); } }));
     o.push(coinOpt('coin', EC.undo3, '되돌리기 +' + EC.undo3Gives, function () { S.a.undoLeft += EC.undo3Gives; if (S.hist.length) { S.a.undoLeft--; doUndo(true); if (F81) toast('되돌리기 +' + EC.undo3Gives + ' (1회 사용)'); } else { render(); toast('되돌리기 +' + EC.undo3Gives); } })); sheet('되돌리기를 더 받을까요?', null, o); }
   function perchSheet() { var o = [], key = V8.dayKey(), fl = V8.freePerchLeft(save, EC, key), ad = adShow() && !S.a.adPerch;
     if (save.inventory.perchToken > 0) o.push({ k: 'token', icon: V8A.token, label: '횃대 토큰 쓰기 (보유 ' + save.inventory.perchToken + ')', go: function () { save.inventory.perchToken--; closeSheet(); addPerch(); } });
@@ -1228,7 +1233,11 @@ SP.platform.whenReady(function () {
   function dayCheck() { var k = today(); if (dayNow === undefined) dayNow = k; if (!k || k === dayNow) return; dayNow = k; QA_.dayRoll = (QA_.dayRoll || 0) + 1;
     try { if ($('menu').classList.contains('show')) dailyCard(); } catch (e) {}
     try { $('stagesBtn').classList.toggle('dot', redDot()); } catch (e) {} }
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) dayCheck(); }); window.addEventListener('focus', dayCheck); setInterval(dayCheck, 60000); QA_.dayCheck = dayCheck;
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) dayCheck(); }); window.addEventListener('focus', dayCheck); setInterval(function () { if (SP.platform.isPaused && SP.platform.isPaused()) return; dayCheck(); }, 60000); QA_.dayCheck = dayCheck;
+  SP.platform.onPause(function () { S._ytPrevLock = S.locked; S.locked = true; });
+  SP.platform.onResume(function () { if (S._ytPrevLock !== undefined) { S.locked = S._ytPrevLock; delete S._ytPrevLock; } });
+  if (SP.ads.mode() === 'none') { document.querySelectorAll('.adtag-cnt').forEach(function (el) { el.textContent = ''; }); }
   var sp = $('splash'); if (sp) { sp.classList.add('out'); setTimeout(function () { sp.remove(); }, 300); } // L6: first screen ready
-  QA_.bootMs = Math.round(performance.now()); SP.booted = 1; /* index.html load-fail check (not a QA hook) */ QA_.inputLocked = function () { return S.locked && !S.won; };
+  QA_.bootMs = Math.round(performance.now()); SP.booted = 1;
+  if (SP.platform && typeof SP.platform.gameReady === 'function') SP.platform.gameReady(); /* index.html load-fail check (not a QA hook) */ QA_.inputLocked = function () { return S.locked && !S.won; };
 });

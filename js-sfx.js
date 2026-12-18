@@ -76,7 +76,15 @@ var SP = window.SP = window.SP || {};
     _files: function () { return Object.keys(bufs); },
     _played: played // QA: last played sound names
   };
-  SP.platform.whenReady(function () { muted = SP.store.get(KEY) === 'true'; });
+  SP.platform.whenReady(function () {
+    muted = SP.store.get(KEY) === 'true';
+    if (SP.platform.isYT) {
+      if (!SP.platform.isAudioEnabled()) SP.sfx.suspend('yt');
+      SP.platform.onAudioEnabledChange(function (on) { if (on) SP.sfx.resume('yt'); else SP.sfx.suspend('yt'); });
+      SP.platform.onPause(function () { SP.sfx.suspend('pause'); });
+      SP.platform.onResume(function () { SP.sfx.resume('pause'); });
+    }
+  });
   function vis() { if (document.visibilityState === 'hidden') SP.sfx.suspend('bg'); else SP.sfx.resume('bg'); }
   document.addEventListener('visibilitychange', vis);
   window.addEventListener('pagehide', function () { SP.sfx.suspend('bg'); }); window.addEventListener('pageshow', function () { SP.sfx.resume('bg'); });
