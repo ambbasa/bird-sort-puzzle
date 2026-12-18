@@ -51,7 +51,8 @@ var SP = window.SP = window.SP || {};
   }
   // ---- Service Worker (flat web build only) ----
   try {
-    if (window.SP_BUILD === 'web' && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol) && window.isSecureContext) {
+    var isYTEnv = !!(window.ytgame && window.ytgame.IN_PLAYABLES_ENV);
+    if (!isYTEnv && window.SP_BUILD === 'web' && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol) && window.isSecureContext) {
       window.addEventListener('load', function () {
         try { navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' }).then(function (reg) { SP.net.swReg = reg;
           document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') reg.update().catch(function () {}); });

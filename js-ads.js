@@ -19,7 +19,7 @@
   function sdkFull() { try { return !!T && T.loadFullScreenAd.isSupported() && T.showFullScreenAd.isSupported(); } catch (e) { return false; } }
   // QA F2: the public web build (tools/build-pages-flat.js sets window.SP_BUILD='web') shows no dummy ad UI at all:
   // 'none' = no ad network; rewarded items are granted directly, interstitials skipped, banner area hidden.
-  var mode = T ? (sdkFull() ? 'toss' : 'toss-unsupported') : (window.SP_BUILD === 'web' ? 'none' : 'dummy');
+  var mode = SP.platform.isYT ? 'none' : (T ? (sdkFull() ? 'toss' : 'toss-unsupported') : (window.SP_BUILD === 'web' ? 'none' : 'dummy'));
   function audio(on) { if (SP.sfx) SP.sfx[on ? 'resume' : 'suspend']('ad'); } // L3
   // E4: local ring log only (SP.store). Fields: t ms, e event, k kind, r reason. No user keys / ad IDs / PII.
   function log(e, kind, reason) {
